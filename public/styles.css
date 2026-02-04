@@ -1,0 +1,98 @@
+/* アプリ全体の背景・配色 */
+.app-body {
+  background-color: #fffaf3; /* やわらかいオフホワイト */
+}
+
+.app-container {
+  max-width: 960px;
+}
+
+.app-title {
+  font-weight: 700;
+  color: #f38b3b; /* 柔らかいオレンジ */
+}
+
+.app-card {
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+  border: none;
+}
+
+.app-card .card-header {
+  background: linear-gradient(90deg, #ffb347, #ffcc33);
+  color: #4a2b10;
+  font-weight: 600;
+}
+
+/* 参加者リスト */
+#userList .list-group-item {
+  border-left: 4px solid #ffe0b2;
+}
+
+/* タイマー表示を少し目立たせる */
+#timerDisplay {
+  display: inline-block;
+  min-width: 80px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background-color: #fff3e0;
+  color: #bf360c;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* メインエリアを「チャット風」の枠に */
+#mainArea {
+  border-radius: 12px;
+  background-color: #ffffff;
+  padding: 12px 16px;
+  border: 1px solid #ffe0b2;
+  max-height: 260px;
+  overflow-y: auto;
+}
+
+#mainArea p {
+  margin-bottom: 0.6rem;
+}
+
+/* 回答一覧 */
+#answersList {
+  max-height: 160px;
+  overflow-y: auto;
+}
+
+#answersList .list-group-item {
+  border: none;
+  border-bottom: 1px solid #f1f1f1;
+}
+
+/* 入力エリアの余白 */
+#inputArea textarea,
+#inputArea input[type='text'] {
+  border-radius: 10px;
+}
+
+/* ボタンの大きさ（スマホでも押しやすく） */
+button.btn {
+  min-height: 44px;
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+/* スマホ向けレイアウト調整 */
+@media (max-width: 576px) {
+  .app-container {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .app-card {
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  #mainArea {
+    max-height: 220px;
+  }
+}
+
