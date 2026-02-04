@@ -27,6 +27,46 @@ const topics = [
   { id: 2, title: 'サッカー', ngWords: ['ボール', 'ゴール', '蹴る'] },
   { id: 3, title: 'スマートフォン', ngWords: ['電話', 'アプリ', '画面'] },
   { id: 4, title: '新幹線', ngWords: ['速い', '電車', '駅'] },
+  { id: 5, title: 'ピアノ', ngWords: ['音楽', '鍵盤', '弾く'] },
+  { id: 6, title: 'ハンバーガー', ngWords: ['パン', '肉', 'ファストフード'] },
+  { id: 7, title: '花火', ngWords: ['夜', '夏', '空'] },
+  { id: 8, title: '図書館', ngWords: ['本', '静か', '借りる'] },
+  { id: 9, title: '宇宙飛行士', ngWords: ['宇宙', 'ロケット', '無重力'] },
+  { id: 10, title: '温泉', ngWords: ['お湯', '風呂', '旅館'] },
+  { id: 11, title: 'パンダ', ngWords: ['白黒', '中国', '竹'] },
+  { id: 12, title: 'バイオリン', ngWords: ['弦', 'クラシック', '弾く'] },
+  { id: 13, title: 'ラーメン', ngWords: ['麺', 'スープ', '丼'] },
+  { id: 14, title: '野球', ngWords: ['バット', 'ボール', 'ホームラン'] },
+  { id: 15, title: '水族館', ngWords: ['魚', '水槽', 'イルカ'] },
+  { id: 16, title: '遊園地', ngWords: ['ジェットコースター', '観覧車', 'チケット'] },
+  { id: 17, title: 'カメラ', ngWords: ['写真', 'レンズ', '撮る'] },
+  { id: 18, title: '折り紙', ngWords: ['紙', '折る', '鶴'] },
+  { id: 19, title: 'エレベーター', ngWords: ['上下', 'ボタン', '階'] },
+  { id: 20, title: 'ショッピングモール', ngWords: ['店', '買い物', '人'] },
+];
+
+// ===== ハードモード用お題（抽象的・説明しにくい概念） =====
+const hardTopics = [
+  { id: 101, title: '時間', ngWords: ['時計', '過去', '未来'] },
+  { id: 102, title: '愛', ngWords: ['心', '恋', '好き'] },
+  { id: 103, title: '自由', ngWords: ['縛られない', 'やりたい', 'ルール'] },
+  { id: 104, title: '幸せ', ngWords: ['楽しい', '笑顔', '心'] },
+  { id: 105, title: '友情', ngWords: ['友達', '信頼', '仲'] },
+  { id: 106, title: '夢', ngWords: ['寝る', '将来', '叶う'] },
+  { id: 107, title: '正義', ngWords: ['悪', '法', '正しい'] },
+  { id: 108, title: '美しさ', ngWords: ['きれい', '見た目', '芸術'] },
+  { id: 109, title: '孤独', ngWords: ['一人', '寂しい', '友達'] },
+  { id: 110, title: '希望', ngWords: ['未来', '明るい', '願い'] },
+  { id: 111, title: '勇気', ngWords: ['怖い', '挑戦', '行動'] },
+  { id: 112, title: '信頼', ngWords: ['信じる', '約束', '裏切らない'] },
+  { id: 113, title: '責任', ngWords: ['義務', 'やるべき', '任される'] },
+  { id: 114, title: '成長', ngWords: ['大きくなる', '学ぶ', '変わる'] },
+  { id: 115, title: '選択', ngWords: ['選ぶ', '決める', 'どっち'] },
+  { id: 116, title: '記憶', ngWords: ['覚える', '過去', '頭'] },
+  { id: 117, title: '想像力', ngWords: ['想像', '創造', '頭'] },
+  { id: 118, title: '直感', ngWords: ['感じる', '理由', 'なんとなく'] },
+  { id: 119, title: '矛盾', ngWords: ['反対', '両立', 'おかしい'] },
+  { id: 120, title: '無限', ngWords: ['終わり', '限り', 'ずっと'] },
 ];
 
 // 現在進行中のラウンド情報（親、お題など）
@@ -85,7 +125,9 @@ io.on('connection', (socket) => {
   });
 
   // ===== ステップ3: ゲーム開始リクエスト =====
-  socket.on('startGame', () => {
+  socket.on('startGame', (payload) => {
+    const hardMode = payload && payload.hardMode === true;
+
     // 進行中のラウンドがある場合は新しいゲームを開始しない
     if (currentRound && !currentRound.finished) {
       socket.emit('gameStartError', { message: '前のラウンドがまだ進行中です。' });
@@ -94,7 +136,6 @@ io.on('connection', (socket) => {
     // 最低2人いないとゲーム開始しない
     if (lobbyUsers.length < 2) {
       console.log('ゲーム開始リクエストが来たが、参加者が2人未満のため開始できません。');
-      // 必要なら、要求者だけにエラーを返すことも可能
       socket.emit('gameStartError', { message: '参加者が2人以上必要です。' });
       return;
     }
@@ -103,9 +144,10 @@ io.on('connection', (socket) => {
     const parentIndex = Math.floor(Math.random() * lobbyUsers.length);
     const parent = lobbyUsers[parentIndex];
 
-    // お題をランダムに1つ選ぶ
-    const topicIndex = Math.floor(Math.random() * topics.length);
-    const topic = topics[topicIndex];
+    // お題をランダムに1つ選ぶ（ハードモードなら抽象的なお題）
+    const topicList = hardMode ? hardTopics : topics;
+    const topicIndex = Math.floor(Math.random() * topicList.length);
+    const topic = topicList[topicIndex];
 
     console.log('ゲーム開始！親:', parent.name, 'お題:', topic.title);
 

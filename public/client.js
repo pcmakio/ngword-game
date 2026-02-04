@@ -6,6 +6,7 @@ const usernameInput = document.getElementById('usernameInput');
 const joinButton = document.getElementById('joinButton');
 const userList = document.getElementById('userList');
 const startGameButton = document.getElementById('startGameButton');
+const hardModeCheck = document.getElementById('hardModeCheck');
 const gameStatus = document.getElementById('gameStatus');
 const timerDisplay = document.getElementById('timerDisplay');
 const mainArea = document.getElementById('mainArea');
@@ -89,7 +90,7 @@ startGameButton.addEventListener('click', () => {
     alert('まずロビーに入室してください');
     return;
   }
-  socket.emit('startGame');
+  socket.emit('startGame', { hardMode: hardModeCheck ? hardModeCheck.checked : false });
 });
 
 // ゲーム開始情報（全員に送信）

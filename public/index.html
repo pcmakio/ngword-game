@@ -58,7 +58,14 @@
           <!-- ステップ4では、親になった人だけに説明入力欄を表示します -->
         </div>
 
-        <!-- ゲーム開始ボタン -->
+        <!-- ハードモード & ゲーム開始 -->
+        <div class="d-flex flex-wrap align-items-center gap-3 mb-2">
+          <div class="form-check">
+            <input type="checkbox" class="form-check-input" id="hardModeCheck" />
+            <label class="form-check-label" for="hardModeCheck">ハードモード</label>
+          </div>
+          <small class="text-muted">ONにすると抽象的な・説明しにくいお題が出題されます。</small>
+        </div>
         <button id="startGameButton" class="btn btn-success">
           ゲーム開始
         </button>
